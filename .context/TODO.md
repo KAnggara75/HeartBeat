@@ -2,7 +2,8 @@
 
 ## 1. Immediate Tasks
 _Urgent tasks affecting reliability, security, or immediate execution._
-- [ ] Establish initial automated test workflow in GitHub Actions (`.github/workflows/ci.yml`).
+- [x] Establish automated test & build workflow in GitHub Actions ([`.github/workflows/CI.yml`](.github/workflows/CI.yml)).
+- [ ] Merge PR #3 and verify the multi-arch `HeartBeat` pod runs on the `arm64` (`amper`) node.
 - [ ] Configure production alert notifications (e.g. Discord, Telegram, or Slack webhook) when a heartbeat check consistently fails.
 
 ## 2. Existing Code Annotations (TODO / FIXME)
