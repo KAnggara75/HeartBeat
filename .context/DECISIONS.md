@@ -56,10 +56,23 @@
 
 - **Status**: Accepted
 - **Date**: 2026-09-16
-- **Source**: Developer request & codebase implementation ([`internal/config/config.go`](file:///Users/i/work/KAnggara75/hb/internal/config/config.go), [`go.mod`](file:///Users/i/work/KAnggara75/hb/go.mod))
+- **Source**: Developer request & codebase implementation ([`internal/config/config.go`](internal/config/config.go), [`go.mod`](go.mod))
 - **Context**: In enterprise and cloud environments, configuration secrets, target aliases, and intervals are frequently managed centrally within a Spring Cloud Config Server rather than baked into static local YAML files or mounted container volumes.
 - **Decision**: Integrate [`github.com/KAnggara75/scc2go`](https://github.com/KAnggara75/scc2go) to fetch configurations remotely from Spring Cloud Config via HTTP/HTTPS with basic/token authentication and TLS toggle. Map settings into the unified `Config` model with automated normalization for indexed slice properties (`key[N].prop`).
 - **Consequences**:
   - *Positive*: Enables native integration with Spring Cloud Config microservice infrastructure; zero manual file management in ephemeral container environments; seamless fallback to local YAML when `SCC_URL` is omitted.
   - *Negative*: Introduces `scc2go`, `viper`, and `resty` dependencies.
+
+---
+
+## ADR-006: Multi-Arch Docker Builds (`linux/amd64`, `linux/arm64`)
+
+- **Status**: Accepted
+- **Date**: 2026-12-25
+- **Source**: GitHub Issue [#2](https://github.com/KAnggara75/HeartBeat/issues/2), PR [#3](https://github.com/KAnggara75/HeartBeat/pull/3), [`Dockerfile`](Dockerfile), [`.github/workflows/CI.yml`](.github/workflows/CI.yml)
+- **Context**: The HeartBeat Docker image needed multi-architecture manifest support (`linux/amd64` and `linux/arm64`) so it can be scheduled on ARM64 nodes (`amper`).
+- **Decision**: Update `Dockerfile` to use `FROM --platform=$BUILDPLATFORM golang:alpine AS builder` with `ARG TARGETOS` / `ARG TARGETARCH` cross-compilation (`CGO_ENABLED=0`), and replace `KAnggara/DevOps/dockerbuild@v0.1.13` in `.github/workflows/CI.yml` with `docker buildx` (`setup-qemu-action@v4.4.0`, `setup-buildx-action@v4.4.1`, `login-action@v4.8.0`, `metadata-action@v6.2.0`, `build-push-action@v7.4.0`) pushing to `ghcr.io` with GitHub Actions cache (`type=gha`).
+- **Consequences**:
+  - *Positive*: Native-speed cross-compilation on the builder host; published multi-arch manifest supporting both `amd64` and `arm64` nodes; faster CI builds via GHA layer caching.
+  - *Negative*: Slightly longer CI workflow definition compared to the external reusable action.
 
