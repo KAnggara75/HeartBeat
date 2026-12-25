@@ -58,7 +58,7 @@ jobs:
           go tool cover -func=coverage.out | tail -1
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v7.0.0
+        uses: codecov/codecov-action@v7.1.1
         with:
           files: ./coverage.out
           flags: unittests
@@ -98,7 +98,7 @@ jobs:
         run: go build -v -ldflags="-w -s" -o bin/heartbeat ./cmd/heartbeat
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: heartbeat-binary
           path: bin/heartbeat
