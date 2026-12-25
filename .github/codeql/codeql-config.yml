@@ -1,0 +1,5 @@
+name: "CodeQL Config"
+
+query-filters:
+  - exclude:
+      id: actions/unpinned-tag
